@@ -1,0 +1,21 @@
+# Gradle / Java build outputs
+.gradle/
+build/
+bin/
+out/
+
+# Local runtime and smoke artifacts
+.smoke/
+.local-mysql/
+
+# IDE/editor
+.idea/
+.vscode/
+*.iml
+
+# OS noise
+.DS_Store
+
+# Logs and temp
+*.log
+*.tmp
