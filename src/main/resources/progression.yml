@@ -1,0 +1,213 @@
+progression:
+  enabled: true
+  active_preset: grind_slow
+
+  mob_classification:
+    passive:
+      include: []
+      exclude: []
+    hostile:
+      include: []
+      exclude: []
+    boss:
+      include: [WITHER, ENDER_DRAGON, WARDEN]
+      exclude: []
+
+  presets:
+    grind_slow:
+      global:
+        global_multiplier: 0.35
+        anti_spam:
+          enabled: true
+          soft_cap_points_per_min: 40
+          hard_cap_points_per_min: 60
+          min_soft_multiplier: 0.20
+          cleanup_interval_ticks: 6000
+          player_state_ttl_seconds: 900
+          ignored_game_modes: [CREATIVE, SPECTATOR]
+          allowed_worlds: []
+        playtime:
+          interval_seconds: 300
+          active_window_seconds: 90
+
+      sources:
+        mob.passive_breed:
+          enabled: true
+          base_points: 3
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 1500
+          bucket_capacity: 4
+          bucket_refill_per_sec: 0.6
+          bucket_cost: 1
+          subtype_mode: entity
+          apply_anti_spam: true
+          one_shot: false
+
+        mob.passive_kill:
+          enabled: true
+          base_points: 2
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 1200
+          bucket_capacity: 6
+          bucket_refill_per_sec: 0.8
+          bucket_cost: 1
+          subtype_mode: entity
+          apply_anti_spam: true
+          one_shot: false
+
+        mob.hostile_kill:
+          enabled: true
+          base_points: 5
+          backoff_start_level: 50
+          hard_cap_level: 75
+          cooldown_ms: 900
+          bucket_capacity: 8
+          bucket_refill_per_sec: 1.0
+          bucket_cost: 1
+          subtype_mode: entity
+          apply_anti_spam: true
+          one_shot: false
+
+        mob.boss_kill:
+          enabled: true
+          base_points: 120
+          backoff_start_level: 50
+          hard_cap_level: 100
+          cooldown_ms: 0
+          bucket_capacity: 2
+          bucket_refill_per_sec: 0.05
+          bucket_cost: 1
+          subtype_mode: entity
+          apply_anti_spam: true
+          one_shot: false
+
+        progress.mine_rare_ores:
+          enabled: true
+          base_points: 4
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 600
+          bucket_capacity: 8
+          bucket_refill_per_sec: 1.2
+          bucket_cost: 1
+          subtype_mode: material
+          apply_anti_spam: true
+          one_shot: false
+          filters:
+            materials:
+              - gold_ore
+              - deepslate_gold_ore
+              - nether_gold_ore
+              - diamond_ore
+              - deepslate_diamond_ore
+              - ancient_debris
+
+        progress.harvest_or_fish:
+          enabled: true
+          base_points: 2
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 900
+          bucket_capacity: 10
+          bucket_refill_per_sec: 1.5
+          bucket_cost: 1
+          subtype_mode: dynamic
+          apply_anti_spam: true
+          one_shot: false
+
+        progress.netherite_upgrade:
+          enabled: true
+          base_points: 40
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 0
+          bucket_capacity: 2
+          bucket_refill_per_sec: 0.1
+          bucket_cost: 1
+          subtype_mode: fixed
+          fixed_subtype: diamond_to_netherite
+          apply_anti_spam: true
+          one_shot: false
+
+        progress.enchant_table_use:
+          enabled: true
+          base_points: 4
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 1500
+          bucket_capacity: 4
+          bucket_refill_per_sec: 0.4
+          bucket_cost: 1
+          subtype_mode: fixed
+          fixed_subtype: enchant_table
+          apply_anti_spam: true
+          one_shot: false
+
+        progress.anvil_use:
+          enabled: true
+          base_points: 3
+          backoff_start_level: 25
+          hard_cap_level: 50
+          cooldown_ms: 1200
+          bucket_capacity: 6
+          bucket_refill_per_sec: 0.6
+          bucket_cost: 1
+          subtype_mode: dynamic
+          apply_anti_spam: true
+          one_shot: false
+
+        progress.playtime_active:
+          enabled: true
+          base_points: 6
+          backoff_start_level: 50
+          hard_cap_level: 75
+          cooldown_ms: 0
+          bucket_capacity: 1
+          bucket_refill_per_sec: 1
+          bucket_cost: 1
+          subtype_mode: fixed
+          fixed_subtype: active_playtime
+          apply_anti_spam: false
+          one_shot: false
+
+        progress.new_biome:
+          enabled: true
+          base_points: 1
+          backoff_start_level: 0
+          hard_cap_level: 0
+          cooldown_ms: 0
+          bucket_capacity: 1
+          bucket_refill_per_sec: 1
+          bucket_cost: 1
+          subtype_mode: dynamic
+          apply_anti_spam: false
+          one_shot: true
+
+        survival.villager_trade:
+          enabled: true
+          base_points: 3
+          backoff_start_level: 50
+          hard_cap_level: 60
+          cooldown_ms: 1000
+          bucket_capacity: 6
+          bucket_refill_per_sec: 0.8
+          bucket_cost: 1
+          subtype_mode: dynamic
+          apply_anti_spam: true
+          one_shot: false
+
+        survival.trial_vault_open:
+          enabled: true
+          base_points: 45
+          backoff_start_level: 50
+          hard_cap_level: 75
+          cooldown_ms: 0
+          bucket_capacity: 2
+          bucket_refill_per_sec: 0.1
+          bucket_cost: 1
+          subtype_mode: fixed
+          fixed_subtype: vault_ejecting
+          apply_anti_spam: true
+          one_shot: false

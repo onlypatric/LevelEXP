@@ -1,0 +1,18 @@
+advancements:
+  enabled: true
+  provider: uaa
+  max_generated_level: 1000
+  retro_sync_enabled: true
+  milestones: [10, 25, 50, 75, 100]
+
+  standard:
+    icon: EXPERIENCE_BOTTLE
+    frame: task
+    title: "Livello {level} raggiunto"
+    description: "Continua a grindare per salire ancora."
+
+  epic:
+    icon: NETHER_STAR
+    frame: challenge
+    title: "Milestone epica: livello {level}"
+    description: "Hai raggiunto un traguardo leggendario."

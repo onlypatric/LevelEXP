@@ -1,0 +1,8 @@
+# Override opzionali soglia cumulata per livello specifico.
+# Se non presente, il plugin usa la formula esponenziale.
+#
+# levels:
+#   5: 800
+#   10: 3200
+
+levels: {}

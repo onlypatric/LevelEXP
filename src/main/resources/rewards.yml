@@ -1,0 +1,15 @@
+# Reward per livello.
+# replay_policy: one_time|always
+# callbacks: chiavi callback registrate via API Java
+
+replay_policy: one_time
+
+rewards:
+  2:
+    commands:
+      - "give {player} experience_bottle 4"
+    callbacks: []
+  5:
+    commands:
+      - "say {player} ha raggiunto il livello {level}"
+    callbacks: []
