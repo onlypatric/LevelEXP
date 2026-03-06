@@ -1,0 +1,122 @@
+storage:
+  mode: mysql # mysql|sqlite
+  fallback:
+    enabled: true
+    to: sqlite
+
+  retry:
+    enabled: true
+    max_attempts: 3
+    backoff_ms: [100, 250, 500]
+
+  health_check:
+    enabled: true
+    interval_seconds: 30
+
+  mysql:
+    host: 127.0.0.1
+    port: 3306
+    database: levelexp
+    username: root
+    password: password
+    use_ssl: false
+    pool:
+      maximum_pool_size: 10
+      minimum_idle: 2
+      connection_timeout_ms: 5000
+      idle_timeout_ms: 600000
+      max_lifetime_ms: 1800000
+
+  sqlite:
+    file: levelexp.db
+    busy_timeout_ms: 5000
+    journal_mode: WAL
+    synchronous: NORMAL
+
+curve:
+  mode: piecewise # legacy|piecewise
+  pre50:
+    base_points: 100
+    growth_factor: 1.20
+  post50:
+    start_level: 50
+    growth_factor: 1.11
+    anchor: continuity
+  # legacy fallback keys (used when curve.mode=legacy)
+  base_points: 100
+  growth_factor: 1.20
+  max_level: 0 # 0 = no cap
+
+bossbar:
+  enabled: true
+  default_visible: true
+  color: BLUE
+  style: SOLID
+  refresh_ticks: 100
+
+gui:
+  enabled: true
+  title: "LevelEXP - Profilo"
+  dialog_enabled: true
+  open_on_root_command: true
+  progress_bar:
+    segments: 10
+
+cluster:
+  enabled: true
+  node_id: auto
+  soft_realtime_sync_ticks: 100
+  change_log_batch_size: 500
+  startup_replay_window_seconds: 30
+  require_mysql: true
+  degraded_mode_on_non_mysql: true
+
+hooks:
+  vanilla:
+    enabled: true
+    preset: balanced # casual|balanced|grind
+    anti_spam:
+      enabled: true
+      soft_cap_points_per_min: 120
+      hard_cap_points_per_min: 180
+      min_soft_multiplier: 0.25
+      cleanup_interval_ticks: 6000
+      player_state_ttl_seconds: 900
+      ignored_game_modes: [CREATIVE, SPECTATOR]
+      allowed_worlds: []
+    events:
+      kill:
+        enabled: true
+        weight: 10
+        cooldown_ms: 1500
+        bucket_capacity: 6
+        bucket_refill_per_sec: 0.7
+        bucket_cost: 1
+      block_break:
+        enabled: true
+        weight: 2
+        cooldown_ms: 250
+        bucket_capacity: 12
+        bucket_refill_per_sec: 4.0
+        bucket_cost: 1
+      fishing:
+        enabled: true
+        weight: 5
+        cooldown_ms: 5000
+        bucket_capacity: 4
+        bucket_refill_per_sec: 0.3
+        bucket_cost: 1
+      smelting:
+        enabled: true
+        weight: 4
+        cooldown_ms: 700
+        bucket_capacity: 8
+        bucket_refill_per_sec: 1.5
+        bucket_cost: 1
+      crafting:
+        enabled: true
+        weight: 3
+        cooldown_ms: 900
+        bucket_capacity: 7
+        bucket_refill_per_sec: 1.0
+        bucket_cost: 1

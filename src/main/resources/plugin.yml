@@ -1,0 +1,19 @@
+name: LevelEXP
+version: ${version}
+main: it.patric.levelexp.LevelExpPlugin
+api-version: '1.21'
+authors: [Patric]
+description: Level manager custom (punti virtuali + livelli) per Paper.
+softdepend: [PlaceholderAPI, UltimateAdvancementAPI]
+commands:
+  levelexp:
+    description: Gestione livelli custom
+    usage: /levelexp <gui|get|add|remove|set|recompute|bossbar|storage|cluster>
+    aliases: [lvl]
+permissions:
+  levelexp.command:
+    description: Accesso base ai comandi LevelEXP
+    default: true
+  levelexp.admin:
+    description: Accesso amministrativo LevelEXP
+    default: op
